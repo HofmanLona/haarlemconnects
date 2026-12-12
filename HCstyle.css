@@ -1,0 +1,590 @@
+/* ===== Algemeen ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    background: #C3D5E1;
+}
+
+body:not(.home-page) .navbar {
+    background: #C3D5E1;
+}
+
+/* ===== Strepen boven de banner ===== */
+.top {
+    background: repeating-linear-gradient(
+        to right,
+        #AEBFC9 0px,
+        #AEBFC9 96px,
+        #C3D5E1 96px,
+        #C3D5E1 192px
+    );
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    padding: 30px 70px;
+}
+
+.navbar a {
+    width: 130px;
+    text-align: center;
+    color: #445259;
+    font-size: 22px;
+    text-decoration: none;
+    padding-bottom: 6px;
+}
+
+.navbar .underline {
+    position: absolute;
+    bottom: 30px;
+    right: calc(70px + 390px);
+    width: 130px;
+    height: 2px;
+    background: #445259;
+    transition: right 0.3s;
+}
+
+/* streep onder de actieve pagina */
+.navbar:has(a:nth-child(2).active) .underline { right: calc(70px + 260px); }
+.navbar:has(a:nth-child(3).active) .underline { right: calc(70px + 130px); }
+.navbar:has(a:nth-child(4).active) .underline { right: 70px; }
+
+/* streep volgt de muis */
+.navbar:has(a:nth-child(1):hover) .underline { right: calc(70px + 390px); }
+.navbar:has(a:nth-child(2):hover) .underline { right: calc(70px + 260px); }
+.navbar:has(a:nth-child(3):hover) .underline { right: calc(70px + 130px); }
+.navbar:has(a:nth-child(4):hover) .underline { right: 70px; }
+
+/* ===== Hero ===== */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    text-align: center;
+    color: #8B3A35;
+}
+
+.hero h1 {
+    margin: 0;
+}
+
+.hero h1 img {
+    max-width: 90%;
+    height: auto;
+}
+
+.hero p {
+    font-size: 24px;
+    margin: 10px 0 0;
+}
+
+/* ===== Banner ===== */
+.banner {
+    overflow: hidden;
+    background: #8B3A35;
+    color: #fff;
+    padding: 12px 0;
+}
+
+.banner-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 40s linear infinite;
+}
+
+.banner-track span {
+    white-space: nowrap;
+    padding-right: 2rem;
+    font-size: 20px;
+}
+
+.banner:hover .banner-track {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    from { transform: translateX(0%); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ===== Secties met kader (founder, events, member) ===== */
+.founder,
+.event,
+.member {
+    position: relative;
+    z-index: 0;
+    padding: 70px max(45px, calc((100% - 1000px) / 2));
+    color: #8B3A35;
+    font-size: 22px;
+}
+
+.founder::before,
+.event::before,
+.member::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 35px;
+    bottom: 35px;
+    left: max(15px, calc((100% - 1070px) / 2));
+    right: max(15px, calc((100% - 1070px) / 2));
+    border: 3px solid #8B3A35;
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 #8B3A35;
+}
+
+.event::before,
+.member::before {
+    background: #FFF8F2;   /* bijna wit */
+}
+
+.founder::before {
+    background: #AEBFC9;   /* blauwgrijs */
+}
+
+.founder h2,
+.event h2,
+.member h2 {
+    margin-top: 0;
+}
+
+/* ===== Homepage: about us + next event ===== */
+.aboutus {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 40px;
+    padding: 35px max(15px, calc((100% - 1070px) / 2));
+    color: #8B3A35;
+    font-size: 22px;
+}
+
+.vak {
+    padding: 32px;
+    background: #FFF8F2;
+    border: 3px solid #8B3A35;
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 #8B3A35;
+}
+
+.vak-event {
+    background: #F2E6DC;
+}
+
+.vak h2 {
+    margin-top: 0;
+}
+
+.vak p:last-child {
+    margin-bottom: 0;
+}
+
+.aboutus a {
+    color: #8B3A35;
+    font-weight: bold;
+}
+
+/* ===== Homepage: founder ===== */
+.founder-inhoud {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.founder img {
+    width: 250px;
+    flex-shrink: 0;
+    height: auto;
+    border-radius: 12px;
+}
+
+.founder-tekst p {
+    margin: 0 0 16px;
+}
+
+/* ===== Footer ===== */
+.footer {
+    background: #445259;
+    color: #C3D5E1;
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 15px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* ===== Eventpagina: binnenkort ===== */
+.binnenkort {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 75vh;
+    padding: 40px 15px;
+    background: repeating-linear-gradient(
+        to right,
+        #AEBFC9 0px,
+        #AEBFC9 96px,
+        #C3D5E1 96px,
+        #C3D5E1 192px
+    );
+}
+
+.binnenkort-vak {
+    max-width: 700px;
+    padding: 50px 40px;
+    text-align: center;
+    color: #8B3A35;
+    font-size: 22px;
+    background: #FFF8F2;
+    border: 3px solid #8B3A35;
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 #8B3A35;
+}
+
+.binnenkort-icoon {
+    font-size: 60px;
+}
+
+.binnenkort-vak h2 {
+    font-size: 40px;
+    margin: 10px 0 16px;
+}
+
+.binnenkort-vak p {
+    margin: 0 0 24px;
+}
+
+/* ===== Eventpagina: filters (voor later) ===== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 40px max(45px, calc((100% - 1000px) / 2)) 0;
+}
+
+.filter-knop,
+#sorteren {
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    color: #8B3A35;
+    background: #FFF8F2;
+    border: 3px solid #8B3A35;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.filter-knop.actief,
+.filter-knop:hover {
+    color: #fff;
+    background: #8B3A35;
+}
+
+#sorteren {
+    margin-left: auto;   /* zet het sorteermenu rechts */
+}
+
+.event[hidden] {
+    display: none;
+}
+
+.event.voorbij {
+    opacity: 0.6;
+}
+
+.event.voorbij h2::after {
+    content: "  · Past";
+    font-size: 18px;
+    font-weight: normal;
+}
+
+#leeg {
+    text-align: center;
+    color: #8B3A35;
+    font-size: 22px;
+    padding: 40px 20px;
+}
+
+/* ===== Aanmeldknop ===== */
+.event-knop {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 26px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    background: #8B3A35;
+    border: 3px solid #8B3A35;
+    border-radius: 12px;
+    box-shadow: 5px 5px 0 #445259;
+    text-decoration: none;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.event-knop:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 #445259;
+}
+
+.event.voorbij .event-knop {
+    display: none;
+}
+
+/* ===== Event-aanmeldpagina ===== */
+.terug {
+    display: inline-block;
+    margin: 30px 0 0 max(45px, calc((100% - 1000px) / 2));
+    color: #8B3A35;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.terug:hover {
+    text-decoration: underline;
+}
+
+/* ===== Memberpagina: formulier ===== */
+.formulier {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin-top: 30px;
+}
+
+.formulier label {
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 16px;
+}
+
+.optioneel {
+    font-weight: normal;
+}
+
+.formulier input,
+.formulier textarea {
+    margin-top: 6px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 18px;
+    color: #2F3A40;
+    background: #fff;
+    border: 3px solid #8B3A35;
+    border-radius: 10px;
+}
+
+.formulier input:focus,
+.formulier textarea:focus {
+    outline: none;
+    background: #C3D5E1;
+}
+
+.formulier button {
+    align-self: flex-start;
+    margin-top: 28px;
+    padding: 14px 30px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    background: #8B3A35;
+    border: 3px solid #8B3A35;
+    border-radius: 12px;
+    box-shadow: 5px 5px 0 #445259;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.formulier button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 #445259;
+}
+
+/* ===== Contactpagina ===== */
+.contact {
+    padding: 60px max(20px, calc((100% - 1000px) / 2));
+    color: #8B3A35;
+    font-size: 22px;
+    text-align: center;
+}
+
+.contact h2 {
+    margin-top: 0;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.contact-blok {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 220px;
+    padding: 30px 20px;
+    background: #F2E6DC;
+    border: 3px solid #8B3A35;
+    border-radius: 12px;
+    color: #8B3A35;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.contact-blok:hover {
+    background: #8B3A35;
+    color: #fff;
+}
+
+.contact-icoon {
+    font-size: 40px;
+}
+
+.contact-naam {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.contact-info {
+    font-size: 16px;
+}
+
+/* ===== Contactpagina: FAQ ===== */
+.faq {
+    padding: 60px max(20px, calc((100% - 800px) / 2));
+    background: #F2E6DC;
+    color: #8B3A35;
+}
+
+.faq h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.faq details {
+    margin-bottom: 16px;
+    background: #FFF8F2;
+    border: 3px solid #8B3A35;
+    border-radius: 12px;
+    box-shadow: 5px 5px 0 #8B3A35;
+}
+
+.faq summary {
+    padding: 16px 20px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    float: right;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.faq details[open] summary::after {
+    content: "−";
+}
+
+.faq details p {
+    margin: 0;
+    padding: 0 20px 18px;
+    color: #2F3A40;
+}
+
+.faq a {
+    color: #8B3A35;
+    font-weight: bold;
+}
+
+/* ===== Memberpagina: gelukt-scherm ===== */
+.gelukt {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.gelukt-icoon {
+    font-size: 60px;
+}
+
+.gelukt h2 {
+    font-size: 40px;
+    margin: 10px 0 16px;
+}
+
+.gelukt p {
+    margin: 0 0 24px;
+}
+
+.fout {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ===== Telefoon (altijd onderaan laten staan) ===== */
+@media (max-width: 700px) {
+    .navbar {
+        justify-content: center;
+        padding: 20px 10px;
+    }
+
+    .navbar a {
+        width: 25%;
+        font-size: 16px;
+    }
+
+    .navbar .underline {
+        display: none;
+    }
+
+    .navbar a.active,
+    .navbar a:hover {
+        text-decoration: underline;
+    }
+
+    .aboutus {
+        grid-template-columns: 1fr;
+    }
+
+    .founder-inhoud {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .binnenkort-vak {
+        padding: 36px 24px;
+    }
+
+    .binnenkort-vak h2 {
+        font-size: 30px;
+    }
+
+    #sorteren {
+        margin-left: 0;
+    }
+
+    .contact-links {
+        flex-direction: column;
+        align-items: center;
+    }
+}

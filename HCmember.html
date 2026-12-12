@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Member – Haarlem Connects</title>
+  <link rel="stylesheet" href="HCstyle.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="HCeventpage.html">Events</a>
+    <a href="HCmember.html" class="active">Member</a>
+    <a href="HCcontact.html">Contact</a>
+    <span class="underline"></span>
+  </nav>
+
+  <section class="member">
+    <div id="aanmelden">
+      <h2>Become a member!</h2>
+      <p>Want to be part of the biggest friend group of Haarlem? Fill in the form and we'll keep you updated about all our events.</p>
+
+      <form id="formulier" action="https://formspree.io/f/xwlbldnr" method="POST" class="formulier">
+        <input type="hidden" name="_subject" value="Nieuwe member aanmelding!">
+
+        <label for="naam">Name</label>
+        <input type="text" id="naam" name="naam" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="leeftijd">Age</label>
+        <input type="number" id="leeftijd" name="leeftijd" min="16" max="35" required>
+
+        <label for="instagram">Instagram <span class="optioneel">(optional)</span></label>
+        <input type="text" id="instagram" name="instagram" placeholder="@yourname">
+
+        <label for="waarom">What kind of events would you like to join?</label>
+        <textarea id="waarom" name="waarom" rows="4"></textarea>
+
+        <button type="submit">Sign me up!</button>
+        <p id="fout" class="fout" hidden>Oops, something went wrong. Please try again or send us a message.</p>
+      </form>
+
+      <p><small>We only use your info to keep you updated about our events. Want your data removed? Just send us a message.</small></p>
+    </div>
+
+    <div id="gelukt" class="gelukt" hidden>
+      <span class="gelukt-icoon">🎉</span>
+      <h2>You're in!</h2>
+      <p>Thanks for signing up! We'll keep you updated about our events.<br>
+      See you soon!</p>
+      <a href="index.html" class="event-knop">Back to the homepage</a>
+    </div>
+  </section>
+
+  <script>
+    const formulier = document.getElementById('formulier');
+
+    formulier.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const knop = formulier.querySelector('button');
+      knop.disabled = true;
+      knop.textContent = 'Sending...';
+
+      try {
+        const antwoord = await fetch(formulier.action, {
+          method: 'POST',
+          body: new FormData(formulier),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (antwoord.ok) {
+          document.getElementById('aanmelden').hidden = true;
+          document.getElementById('gelukt').hidden = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          throw new Error();
+        }
+      } catch {
+        document.getElementById('fout').hidden = false;
+        knop.disabled = false;
+        knop.textContent = 'Sign me up!';
+      }
+    });
+  </script>
+
+</body>
+</html>
