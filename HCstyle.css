@@ -541,6 +541,60 @@ body:not(.home-page) .navbar {
     font-weight: bold;
 }
 
+/* ===== Memberpagina: taalkeuze ===== */
+.keuze {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    border: none;
+}
+
+.keuze legend {
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 0;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.keuze-optie {
+    margin: 0;
+    cursor: pointer;
+}
+
+.keuze-optie input {
+    position: absolute;
+    opacity: 0;
+}
+
+.keuze-optie span {
+    display: inline-block;
+    padding: 10px 22px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #8B3A35;
+    background: #fff;
+    border: 3px solid #8B3A35;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.keuze-optie:hover span {
+    background: #F2E6DC;
+}
+
+.keuze-optie input:checked + span {
+    color: #fff;
+    background: #8B3A35;
+}
+
+.keuze-optie input:focus-visible + span {
+    outline: 3px solid #445259;
+    outline-offset: 2px;
+}
+
 /* ===== Telefoon (altijd onderaan laten staan) ===== */
 @media (max-width: 700px) {
     .navbar {
